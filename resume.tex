@@ -1,8 +1,3 @@
-%-------------
-% Resume in Latex
-% Author : Sidratul Muntaha Ahmed
-% License : MIT
-%------------
 
 \documentclass[letterpaper,11pt]{article}
 
@@ -18,13 +13,6 @@
 \usepackage{tabularx}
 \input{glyphtounicode}
 \usepackage{hyperref}
-% \hypersetup{
-%     colorlinks=true,
-%     linkcolor=[rgb]{0.6,0,0.6},
-%     filecolor=[rgb]{0.6,0,0.6},
-%     urlcolor=[rgb]{0.6,0,0.6},
-%     citecolor=[rgb]{0.6,0,0.6}
-% }
 \hypersetup{
     colorlinks=true,
     linkcolor=blue,
@@ -33,16 +21,7 @@
     citecolor=blue,
 }
 
-%-----FONT OPTIONS-----
-% sans-serif
-% \usepackage[sfdefault]{FiraSans}
-% \usepackage[sfdefault]{roboto}
-% \usepackage[sfdefault]{noto-sans}
-% \usepackage[default]{sourcesanspro}
 
-% serif
-% \usepackage{CormorantGaramond}
-% \usepackage{charter}
 
 
 \pagestyle{fancy}
@@ -51,7 +30,6 @@
 \renewcommand{\headrulewidth}{0pt}
 \renewcommand{\footrulewidth}{0pt}
 
-% Adjust margins
 \addtolength{\oddsidemargin}{-0.5in}
 \addtolength{\evensidemargin}{-0.5in}
 \addtolength{\textwidth}{1in}
@@ -64,16 +42,12 @@
 \raggedright
 \setlength{\tabcolsep}{0in}
 
-% Sections formatting
 \titleformat{\section}{
   \vspace{-8pt}\scshape\raggedright\large
 }{}{0em}{}[\color{black}\titlerule \vspace{-8pt}]
 
-% Ensure that generate pdf is machine readable/ATS parsable
 \pdfgentounicode=1
 
-%-------------
-% Custom commands
 \newcommand{\resumeItem}[1]{
   \item\small{
     {#1 \vspace{-2pt}}
@@ -111,13 +85,11 @@
 \newcommand{\resumeItemListStart}{\begin{itemize}}
 \newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
 
-%----------------------
-%%%%%%  RESUME STARTS HERE  %%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{document}
 
 \begin{center}
     \textbf{\Huge Boming Zhang} \\ \vspace{4pt}
-    \normalsize Backend Software Engineer \\ \vspace{2pt}
+    \normalsize Backend \& Infrastructure Engineer \\ \vspace{2pt}
     \small
     San Jose, CA $|$
     (706) 363-5179 $|$
@@ -134,27 +106,26 @@
     {Backend Software Engineer}{Jul. 2025 - Present}
     {\href{https://www.tiktok.com}{TikTok Inc.}}{San Jose, CA}
     \resumeItemListStart
-      \resumeItem{Led design and delivery of a \textbf{privacy compliance platform} (self-designed data model, workflow engine, configurable notifications) achieving \textbf{100\% delivery success} and fully auditable trail.}
-      \resumeItem{Built \textbf{recommendation system infrastructure}: AB experiment platform for holdout studies, model migration pipeline (ERD through AB launch), and transparency controls API for regulatory compliance.}
-      \resumeItem{Led database schema redesign for a \textbf{research access platform}; delivered \textbf{time-based access-control}, a \textbf{rule-based query builder} (\textbf{\textasciitilde{}90\%} dev time reduction), and data upload flow (\textbf{30--40 hrs to 1--2 hrs} per request). Migrated services across cloud infrastructures (\textbf{5--20 days to 1--2 days} deployment).}
-      \resumeItem{Resolved \textbf{5 critical on-call incidents} on a high-traffic platform; built traffic monitoring and alert tooling (\textbf{hours to minutes}); executed a \textbf{zero-downtime service migration}.}
-      \resumeItem{Owned backend for \textbf{creator monetization} and \textbf{public safety alerts}: delivered improved donation flow via AB testing, root-caused alert delivery failures (\textbf{11 to 0}), and resolved \textbf{8+ latent production bugs} post-launch.}
+      \resumeItem{Re-architected a compliance-isolated GCP/K8s \textbf{research job scheduler} control plane onto internal APIs, async workers, and MongoDB (Cloud Build, GCE VMs); built delayed polling, conditional transitions, retry budgets, metrics, and \textbf{cloud SDK transport/auth-refresh fixes}, cutting deploy/fix from \textbf{5--20 days to 1--2 days}.}
+      \resumeItem{Led end-to-end backend design and delivery of a \textbf{versioned policy workflow engine}, modeling policy revisions, ordered stages, subscriptions, and persisted task states with configurable callback timeouts, automated retries, stage-aware notifications, and manual recovery controls.}
+      \resumeItem{Built backend services for feed safety and user controls across \textbf{feed-serving APIs}, ranking routing, and \textbf{50k+ QPS keyword-filter} pipelines; implemented async preference-expiration handlers with stale-event checks, persist-before-notify retries, and \textbf{deterministic per-user delay jitter} to smooth scheduled bursts.}
+      \resumeItem{Owned backend services for \textbf{public safety alerts (AMBER)} and \textbf{creator fundraising (1k+ QPS)}, driving cross-team delivery, async worker lifecycle and HTTP/RPC error-boundary hardening, and \textbf{high-cardinality metrics governance} on a 500k+ QPS shared service.}
     \resumeItemListEnd
 
   \resumeSubHeader
-    {Software Engineer (Intern, Full-Time)}{Feb. 2022 - Jul. 2022, Nov. 2022 - Jul. 2023}
-    {\href{https://naivesystems.com}{Naive Systems}, advisor Xiao Jia, Kevin Sun}{Shanghai, China}
+    {Software Engineer (Full-Time; prior Intern)}{Feb. 2022 - Jul. 2022, Nov. 2022 - Jul. 2023}
+    {\href{https://naivesystems.com}{Naive Systems}}{Shanghai, China}
     \resumeItemListStart
-      \resumeItem{Developed an \textbf{LLVM}-based static analysis product with \href{https://github.com/naivesystems/analyze}{100+ checkers} (\textbf{syntax trees, lexical analysis, symbolic execution}); contributed an \href{https://github.com/llvm/llvm-project/issues/60412}{LLVM bug report} (\textbf{10\% false-negative reduction}).}
-      \resumeItem{Optimized multi-process unit testing during CI, achieving a \textbf{25x speedup} in test execution time.}
+      \resumeItem{Built \href{https://github.com/naivesystems/analyze}{100+ C/C++ static analysis checkers} (MISRA, AUTOSAR, Google C++, CWE) on \textbf{LLVM/Clang} using \textbf{LibTooling, AST matchers, and preprocessor/lexical analysis}.}
+      \resumeItem{Developed path-sensitive symbolic-execution checks on \textbf{Clang Static Analyzer (CSA)}; root-caused an upstream \href{https://github.com/llvm/llvm-project/issues/60412}{LLVM/CSA \texttt{ExplodedGraph} path-termination bug} on non-inlined C++ destructors (\textbf{10\%} fewer false negatives).}
+      \resumeItem{Accelerated multi-process C/C++ analyzer CI testing by \textbf{25x} via \textbf{thread-pool scheduling, parallel test sharding, and eliminating redundant Clang frontend compilations}.}
     \resumeItemListEnd
 
   \resumeSubHeader
     {Full Stack Development Engineer Intern}{Jun. 2021 - Feb. 2022}
-    {Shanghai Zhimian Weiye Technology, advisor \href{https://sites.ji.sjtu.edu.cn/ido/professor/}{Prof. Mian Li}, Dr. Ruixiang Zheng}{Shanghai, China}
+    {Shanghai Zhimian Weiye Technology}{Shanghai, China}
     \resumeItemListStart
-      \resumeItem{Initiated the development of \href{https://github.com/SJTU-IPP-Firefighting}{a high performance firefighting platform (Web + App)} based on IoT data. Used FAHP algorithm to detect potential hazards and report \textbf{95\% less false fire alarms} in \textbf{milliseconds response time}.}
-      \resumeItem{Scaled the system to \textbf{over 7M+ IoT devices} with 99.99\% uptime; deployed on \textbf{the fire brigade of Shanghai Province}, protecting 20M+ residents.}
+      \resumeItem{Architected and built a real-time \href{https://github.com/SJTU-IPP-Firefighting}{IoT fire-safety platform} (web/mobile backend) for the \textbf{Shanghai Fire Brigade}, ingesting telemetry across millions of devices with FAHP hazard scoring to filter false alarms.}
     \resumeItemListEnd
 
 
@@ -163,33 +134,25 @@
 \section{Projects}
     \resumeSubHeaderListStart
       \resumeProjectHeader
-        {\href{https://github.com/joint-online-judge}{\textbf{Joint Online Judge}} $|$ \emph{Python3, Go, PostgreSQL, Redis, Grafana, Docker, React.js}}{Mar. 2021 - Present}
+        {\href{https://github.com/joint-online-judge/JOJ3}{\textbf{JOJ3 Grading Infrastructure}} $|$ \emph{Go, Docker, Gitea Actions, Grafana}}{Mar. 2024 - Present}
         \resumeItemListStart
-          \resumeItem{\textbf{Led a team of 10+ students} to develop and maintain \textbf{a distributed online judge system} with analytic tools. Provide online judge service for \textbf{1k+ students} and \textbf{10k+ submissions monthly}.}
-          \resumeItem{Built secure sandbox using \textbf{Linux namespaces and containerization} for process isolation.}
+          \resumeItem{Built and operated a \textbf{distributed grading and job orchestration platform} (Gitea, Docker runner cluster, JOJ3), automating multi-stage pipelines and \texttt{go-judge} sandboxed execution.}
+          \resumeItem{Built \href{https://github.com/BoYanZh/Joint-Teapot}{Joint-Teapot} to publish grading results back to Gitea, handling \textbf{20,000 submissions/month} during peak exam periods, with \textbf{Grafana dashboards and alerting} for throughput and per-course failure tracking.}
         \resumeItemListEnd
       \resumeProjectHeader
-        {\textbf{\href{https://github.com/AlistGo/alist}{AList} (Github 50k stars)} $|$ \emph{Go, Go Gin, GORM, Solid.js, WebDAV, SMB, S3, FTP}}{Nov. 2022 - May. 2023}
+        {\href{https://github.com/AlistGo/alist}{\textbf{AList} (GitHub 50k+ stars)} $|$ \emph{Go, Bleve, MySQL, PostgreSQL, SMB, WebDAV, S3}}{Nov. 2022 - May. 2023}
         \resumeItemListStart
-          \resumeItem{\textbf{3rd main contributor}, focusing on implementing and optimizing \textbf{storage drivers for various protocols}.}
-          \resumeItem{Designed and implemented a high-performance search feature, handling large-scale virtual file systems efficiently.}
+          \resumeItem{\textbf{3rd main contributor (47 commits)}: built \textbf{pluggable search and indexing backends} (Bleve full-text, MySQL/PostgreSQL) with lazy index init, auto-refresh, and ACL-filtered queries; implemented SMB/AList storage drivers, batch reload, and dual HTTP/HTTPS serving.}
         \resumeItemListEnd
-      \resumeProjectHeader
-        {\href{https://gist.github.com/BoYanZh/fc4469c20fd6adf42c212114532aaac0}{\textbf{FOCS student system}} $|$ \emph{Python3, Go, Node.js, Docker, Nginx, Github Actions}}{Nov. 2018 - Present}
-        \resumeItemListStart
-          \resumeItem{Managed an academic platform with online judge, Git service, and CI for \textbf{2k+ students across 10 courses} to build, test, and grade code, while architecting and maintaining critical infrastructure.}
-          \resumeItem{Developed CLI tools for system automation, garnering 200+ monthly downloads on PyPI.}
-        \resumeItemListEnd
-    \resumeSubHeaderListEnd
+      \resumeSubHeaderListEnd
 
 \section{Technical Skills}
  \begin{itemize}[leftmargin=0.15in, label={}]
     \small{
       \item{
-     \textbf{Languages}{: Python3, Go (golang), C, (modern) C++, LLVM IR, JavaScript, Assembly, Shell, SQL} \\
-     \textbf{Systems \& Tools}{: Linux, Git, Docker, LLVM, GDB, Valgrind, Wireshark, GNU Make, CMake, opencode, Cursor} \\
-     \textbf{Frameworks \& Libraries}{: FastAPI, Django, SQLAlchemy, Go Gin, GORM, React.js, Svelte, Protocol Buffers} \\
-     \textbf{Databases \& Services}{: PostgreSQL, MongoDB, Redis, Nginx, GitHub Actions, Grafana, Jenkins}
+     \textbf{Languages}{: Go, Python, SQL, C/C++, Shell, JavaScript} \\
+     \textbf{Systems \& Tools}{: Linux, Docker, Kubernetes, GCP, Git, LLVM/Clang (LibTooling, CSA, IR Passes)} \\
+     \textbf{Databases \& Services}{: PostgreSQL, MongoDB, Redis, Nginx, Gitea Actions, GitHub Actions, Grafana}
     }}
  \end{itemize}
 
@@ -199,15 +162,12 @@
       {The University of Georgia (School of Computing)}{Aug. 2023 - May. 2025}
       {MSc in Computer Science (\textbf{GPA 3.92/4.0})}{Athens, GA}
       \resumeItemListStart
-        \resumeItem{Relevant Coursework: Software Engineering (A), Privacy-Preserving Data Analysis (A), Data Mining (A)}
+        \resumeItem{Research: built an \textbf{LLVM IR pass} for fault-injection fuzzing (memory-op instrumentation and cross-module IR cloning) and \textbf{Python bytecode instrumentation} (Atheris/libFuzzer) for \href{https://github.com/iso15118-fuzz}{ISO 15118 protocol fuzzing}.}
       \resumeItemListEnd
 
     \resumeSubHeader
-      {Shanghai Jiao Tong University (UM-SJTU Joint Institute, ABET acred.)}{Sept. 2018 - Aug. 2022}
+      {Shanghai Jiao Tong University (UM-SJTU Joint Institute)}{Sept. 2018 - Aug. 2022}
       {BEng in Electrical and Computer Engineering (minor in Computer Science, \textbf{GPA 4.0/4.0})}{Shanghai, China}
-      \resumeItemListStart
-        \resumeItem{\textbf{2020-2021 Undergraduate Excellent Scholarship}. Relevant Coursework: Operating Systems (A+), Computer Architecture (A), Data Structures and Algorithms (A)}
-      \resumeItemListEnd
   \resumeSubHeaderListEnd
 
 \end{document}
